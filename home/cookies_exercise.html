@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Cookies Exercise</title>
+</head>
+<body>
+    <h1>Cookies Exercise</h1>
+    <p>This is a simple exercise to demonstrate setting, getting, and deleting cookies in Django.</p>
+    <ul>
+        <li><a href="{% url 'set_cookie' %}">Set Cookie</a></li>
+        <li><a href="{% url 'get_cookie' %}">Get Cookie</a></li>
+        <li><a href="{% url 'delete_cookie' %}">Delete Cookie</a></li>
+    </ul>
+<h2>cookies operations</h2>
+<form method="post" action="">
+    csrf token: {{ csrf_token }}
+    {{ form.as_p }}
+    <button type="submit">Submit</button>
+    <br>    
+    csrf token: {{ csrf_token }} <br>
+Set cookie URL: <a href="{% url 'set_cookie' %}">{% url 'set_cookie' %}</a> <br>
+Get cookie URL: <a href="{% url 'get_cookie' %}">{% url 'get_cookie' %}</a> <br>
+Delete cookie URL: <a href="{% url 'delete_cookie' %}">{% url 'delete_cookie' %}</a> <br>
+</form>
+</body>
+</html>
