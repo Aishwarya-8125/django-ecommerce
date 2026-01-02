@@ -140,3 +140,6 @@ def my_view(request):
 
     except Exception as e:
         return HttpResponse(f"An error occurred: {str(e)}")
+    
+    def products(request):
+        return render(request, 'home/products.html')        
