@@ -33,18 +33,22 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
-    'django.contrib.admin',
-    'django.contrib.auth',
-    'django.contrib.contenttypes',
-    'django.contrib.sessions',
-    'django.contrib.messages',
-    'django.contrib.staticfiles',
+    "jazzmin",
+    "django.contrib.admin",
+    "django.contrib.auth",
+    "django.contrib.contenttypes",
+    "django.contrib.sessions",
+    "django.contrib.messages",
+    "django.contrib.staticfiles",
 
-    'home',
-    'store',
+    "home",
+    "store",
 ]
 
-STATICFILES_DIRS = []
+STATICFILES_DIRS = [BASE_DIR / "static"]
+
+ADMIN_CSS = "admin/custom.css"
+
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -82,14 +86,9 @@ WSGI_APPLICATION = 'ecommerce.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': "aishwarya_db.sqlite3",
-        'USER': 'aishwarya',
-        'PASSWORD': 'aishwarya@123',
-        'HOST': 'localhost',
-        'PORT': '5432',
+        'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
-
 
 # Password validation
 # https://docs.djangoproject.com/en/5.2/ref/settings/#auth-password-validators
@@ -151,3 +150,52 @@ SECURE_HSTS_SECONDS = 31536000  # 1 year
 SECURE_HSTS_INCLUDE_SUBDOMAINS = True
 SECURE_HSTS_PRELOAD = True
 SECURE_REFERER_POLICY = 'same-origin'
+
+
+JAZZMIN_SETTINGS = {
+    "site_title": "E-Commerce Admin",
+    "site_header": "E-Commerce",
+    "welcome_sign": "Welcome to E-Commerce Dashboard",
+    "show_sidebar": True,
+    "navigation_expanded": True,
+    "topmenu_links": [
+        {"name": "Home", "url": "/", "permissions": ["auth.view_user"]},
+        {"model": "home.product"},  # direct link to Product model
+    ],
+    "custom_links": {
+        "Home": [{
+            "name": "Reports",
+            "url": "/admin/reports/",
+            "icon": "fas fa-chart-line",
+            "permissions": ["home.view_order"]
+        }],
+    },
+    "icons": {
+        "home.employee": "fas fa-user-tie",
+        "home.product": "fas fa-box",
+        "home.category": "fas fa-tags",
+        "home.order": "fas fa-shopping-cart",
+    }
+}
+
+
+JAZZMIN_UI_TWEAKS = {
+    "navbar_small_text": False,         
+    "footer_small_text": True,
+    "body_small_text": False,
+    "brand_small_text": False,
+    "brand_colour": "navbar-dark bg-primary",
+    "accent": "accent-primary",
+    "navbar_fixed": True,
+    "footer_fixed": False,
+    "sidebar_fixed": True,
+    "sidebar_collapsed": False,
+    "sidebar_scrollbar_small": True,
+    "sidebar_nav_small_text": False,
+    "sidebar_nav_compact_style": True,
+    "sidebar_nav_legacy_style": False,
+    "sidebar_nav_flat_style": True,
+    "theme": "flatly",
+    "dark_mode_theme": None,
+}
+

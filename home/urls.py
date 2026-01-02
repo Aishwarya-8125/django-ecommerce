@@ -20,4 +20,5 @@ urlpatterns = [
     path('set-cookie/', views.set_cookie),
     path('get-cookie/', views.get_cookie),
     path('delete-cookie/', views.delete_cookie),
+    path('products/', views.products, name='products'),
 ]

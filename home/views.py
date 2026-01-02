@@ -3,10 +3,11 @@ from django.http import HttpResponse
 from .models import Employee
 from django.http import HttpResponse
 from .forms import MyForm  # Import MyForm from your forms module, adjust path if needed
-
+from .models import Product
 
 def home(request):
-    return HttpResponse("Home page is working")
+    products = Product.objects.all()
+    return render(request, 'home/home.html', {'products': products})
 
 def contact_page(request):
     return HttpResponse("Contact Page")
