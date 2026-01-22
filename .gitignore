@@ -1,8 +1,69 @@
-
+# -----------------------
+# Python
+# -----------------------
 __pycache__/
-*.pyc
-.env
+*.py[cod]
+*$py.class
+
+# -----------------------
+# Django
+# -----------------------
+*.log
 db.sqlite3
+db.sqlite3-journal
 media/
 staticfiles/
+local_settings.py
+
+# -----------------------
+# Environment Variables
+# -----------------------
+.env
+.envrc
+
+# -----------------------
+# Virtual Environments
+# -----------------------
+venv/
+env/
+ENV/
+.venv/
+env.bak/
+venv.bak/
+
+# -----------------------
+# VS Code
+# -----------------------
 .vscode/
+
+# -----------------------
+# PyCharm
+# -----------------------
+.idea/
+
+# -----------------------
+# OS Files
+# -----------------------
+.DS_Store
+Thumbs.db
+
+# -----------------------
+# Build / Packaging
+# -----------------------
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# -----------------------
+# Testing / Cache
+# -----------------------
+.coverage
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+
+# -----------------------
+# Node (if frontend used)
+# -----------------------
+node_modules/
