@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+
+
+<h2>Your Cart</h2>
+
+{% for item in items %}
+    <p>{{ item.product.name }} × {{ item.quantity }} = ₹{{ item.subtotal }}</p>
+{% empty %}
+    <p>Cart is empty</p>
+{% endfor %}
+
+<h3>Total: ₹{{ total }}</h3>
+
+{% if items %}
+    <a href="{% url 'checkout' %}">
+        <button>Proceed to Checkout</button>
+    </a>
+{% endif %}

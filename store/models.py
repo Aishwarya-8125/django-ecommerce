@@ -1,46 +1,81 @@
-from __future__ import unicode_literals
 from django.db import models
+from django.contrib.auth.models import User
+from home.models import Product
 
-
-class product(models.Model):
-    name = models.CharField(max_length=200)
-    price = models.DecimalField(max_digits=10, decimal_places=2)
-    stock = models.IntegerField()       
-    description = models.TextField()
+class Cart(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE)
     created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
 
-class order(models.Model):
-    product = models.ForeignKey(product, on_delete=models.CASCADE)
-    quantity = models.IntegerField()
-    order_date = models.DateTimeField(auto_now_add=True)
-    shipped_date = models.DateTimeField(null=True, blank=True)
-    status = models.CharField(max_length=50)
-    total_price = models.DecimalField(max_digits=10, decimal_places=2)
+class CartItem(models.Model):
+    cart = models.ForeignKey(Cart, related_name="items", on_delete=models.CASCADE)
+    product = models.ForeignKey(Product, on_delete=models.CASCADE)
+    quantity = models.PositiveIntegerField(default=1)
 
-class Student(models.Model):
-    first_name = models.CharField(max_length=150)
-    last_name = models.CharField(max_length=150)
-    email = models.EmailField()
+    def subtotal(self):
+        return self.product.price * self.quantity
 
-    roll_number = models.IntegerField()
-    mobile_number = models.CharField(max_length=15)
-    address = models.TextField()
-    date_of_birth = models.DateField()
-    enrollment_date = models.DateField()
+class Order(models.Model):
+
+    STATUS_CHOICES = [
+        ('Pending', 'Pending'),
+        ('Confirmed', 'Confirmed'),
+        ('Packed', 'Packed'),
+        ('Completed', 'Completed'),
+        ('Shipped', 'Shipped'),
+        ('Delivered', 'Delivered'),
+        ('Cancelled', 'Cancelled'),
+    ]
+
+    PAYMENT_METHODS = [
+        ('COD', 'Cash On Delivery'),
+        ('ONLINE', 'Online Payment'),
+    ]
+
+    PAYMENT_STATUS = [
+        ('Pending', 'Pending'),
+        ('Paid', 'Paid'),
+        ('Failed', 'Failed'),
+    ]
+
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    total_price = models.DecimalField(
+    max_digits=10,
+    decimal_places=2,
+    default=0.00
+)
+
+    
+    status = models.CharField(
+        max_length=20,
+        choices=STATUS_CHOICES,
+        default='Pending'
+    )
+
+    payment_method = models.CharField(
+        max_length=10,
+        choices=PAYMENT_METHODS,
+        default='COD'
+    )
+
+    payment_status = models.CharField(
+        max_length=10,
+        choices=PAYMENT_STATUS,
+        default='Pending'
+    )
+
+    transaction_id = models.CharField(max_length=200, blank=True, null=True)
+
+    ordered_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return self.first_name
+        return f"Order #{self.id} - {self.payment_status}"
 
 
-class Employee(models.Model):
-    first_name = models.CharField(max_length=100)
-    last_name = models.CharField(max_length=100)
-    release_date = models.DateField()
-    department_name = models.CharField(max_length=100)
-    num_stars = models.IntegerField()
-    salary = models.IntegerField()
-    joining_date = models.DateField()
+class OrderItem(models.Model):
+    order = models.ForeignKey(Order, related_name="items", on_delete=models.CASCADE)
+    product = models.ForeignKey(Product, on_delete=models.CASCADE)
+    quantity = models.PositiveIntegerField()
+    price = models.DecimalField(max_digits=10, decimal_places=2)
 
-    def __str__(self):
-        return f"{self.first_name} {self.last_name}"
+
+

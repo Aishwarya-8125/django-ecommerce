@@ -14,6 +14,8 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 import os
 from pathlib import Path
 
+from django.urls import reverse_lazy
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -34,6 +36,7 @@ ALLOWED_HOSTS = []
 
 INSTALLED_APPS = [
     "jazzmin",
+
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -41,11 +44,17 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
 
-    "home",
-    "store",
+    "home.apps.HomeConfig",
+    "store.apps.StoreConfig",
+    "accounts.apps.AccountsConfig",
 ]
 
+
 STATICFILES_DIRS = [BASE_DIR / "static"]
+
+MEDIA_URL = '/media/'
+
+MEDIA_ROOT = BASE_DIR / 'media'
 
 ADMIN_CSS = "admin/custom.css"
 
@@ -62,13 +71,16 @@ MIDDLEWARE = [
 
 ROOT_URLCONF = 'ecommerce.urls'
 
-TEMPLATES = [
+TEMPLATES = BASE_DIR = Path(__file__).resolve().parent.parent
+
+TEMPLATES = TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
+                'django.template.context_processors.debug',
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
@@ -76,6 +88,7 @@ TEMPLATES = [
         },
     },
 ]
+
 
 WSGI_APPLICATION = 'ecommerce.wsgi.application'
 
@@ -151,36 +164,67 @@ SECURE_HSTS_INCLUDE_SUBDOMAINS = True
 SECURE_HSTS_PRELOAD = True
 SECURE_REFERER_POLICY = 'same-origin'
 
+JAZZMIN_SETTINGS = {
+    
+
+    "topmenu_links": [
+       
+    ],
+}
+
+from django.urls import reverse_lazy
 
 JAZZMIN_SETTINGS = {
     "site_title": "E-Commerce Admin",
-    "site_header": "E-Commerce",
-    "welcome_sign": "Welcome to E-Commerce Dashboard",
+    "site_header": "E-Commerce Admin Panel",
+    "site_brand": "MyDjangoApp",
     "show_sidebar": True,
     "navigation_expanded": True,
+
+    # Top menu links
     "topmenu_links": [
-        {"name": "Home", "url": "/", "permissions": ["auth.view_user"]},
-        {"model": "home.product"},  # direct link to Product model
+        {"name": "Explore Site", "url": "/home/explore/", "new_window": True},
+        {"name": "Visit Website", "url": "/", "new_window": True},
     ],
+
+    # Custom sidebar links
     "custom_links": {
-        "Home": [{
-            "name": "Reports",
-            "url": "/admin/reports/",
-            "icon": "fas fa-chart-line",
-            "permissions": ["home.view_order"]
-        }],
+        "Home": [
+            {
+                "name": "Products",
+                "url": reverse_lazy("admin:home_product_changelist"),
+                "icon": "fas fa-box",
+                "permissions": ["home.view_product"]
+            },
+            {
+                "name": "Orders",
+                "icon": "fas fa-shopping-cart",
+                "permissions": ["home.view_order"]
+            },
+            {
+                "name": "Users",
+                "url": reverse_lazy("admin:auth_user_changelist"),
+                "icon": "fas fa-users",
+                "permissions": ["auth.view_user"]
+            }
+        ]
     },
+
+    # Icons for models
     "icons": {
-        "home.employee": "fas fa-user-tie",
         "home.product": "fas fa-box",
-        "home.category": "fas fa-tags",
         "home.order": "fas fa-shopping-cart",
-    }
+        "auth.user": "fas fa-users",
+        "home.category": "fas fa-tags",
+        "home.employee": "fas fa-user-tie",
+    },
 }
 
 
 JAZZMIN_UI_TWEAKS = {
-    "navbar_small_text": False,         
+    "theme": "flatly",
+    "dark_mode_theme": "darkly",
+    "navbar_small_text": False,
     "footer_small_text": True,
     "body_small_text": False,
     "brand_small_text": False,
@@ -195,7 +239,7 @@ JAZZMIN_UI_TWEAKS = {
     "sidebar_nav_compact_style": True,
     "sidebar_nav_legacy_style": False,
     "sidebar_nav_flat_style": True,
-    "theme": "flatly",
-    "dark_mode_theme": None,
 }
 
+
+SITE_URL = "http://127.0.0.1:8000/"

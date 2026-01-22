@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<div class="row">
+{% for product in products %}
+<div class="col-md-4">
+  <div class="card mb-4">
+    <div class="card-body">
+      <h5>{{ product.name }}</h5>
+      <p>₹{{ product.price }}</p>
+      <a href="#" class="btn btn-primary">Add to Cart</a>
+      <a href="{% url 'add_to_cart' product.id %}" class="btn btn-primary">
+Add to Cart
+</a>
+    </div>
+  </div>
+</div>
+{% endfor %}
+</div>
